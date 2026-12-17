@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | Volunteer Hub</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 11 C15.8 8.2, 11.5 8.6, 11.5 12.2 C11.5 15.3, 15.2 17.5, 18 19.6 C20.8 17.5, 24.5 15.3, 24.5 12.2 C24.5 8.6, 20.2 8.2, 18 11 Z" fill="rgba(167, 196, 178, 0.25)" />
+          <path d="M6 21 C9.5 23.5, 13.5 24.5, 17 24.2 C18.4 24.1, 19.2 22.8, 18 21.8 C16.6 20.7, 13.5 20.8, 11 19.5" />
+          <path d="M30 21 C26.5 23.5, 22.5 24.5, 19 24.2 C17.6 24.1, 16.8 22.8, 18 21.8 C19.4 20.7, 22.5 20.8, 25 19.5" />
+          <path d="M11 27.5 C15.5 29.8, 20.5 29.8, 25 27.5" />
+          <path d="M25.5 11.5 C27.8 10.5, 29.5 12.2, 28.2 14.5 C26.6 14.2, 25.8 13, 25.5 11.5 Z" />
+        </svg>
+        <span>Volunteer Hub</span>
+      </a>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="campaigns.html">Explore Opportunities</a></li>
+        <li><a href="register.html">Create Account</a></li>
+        <li><a href="login.html" class="active">Sign In</a></li>
+      </ul>
+      <svg class="botanical-art botanical-sidebar-bl" viewBox="0 0 220 210" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 202 C38 158, 76 116, 134 78" />
+        <path d="M36 164 C18 160, 14 144, 28 136 C36 144, 38 154, 36 164 Z" />
+        <path d="M62 130 C44 126, 40 110, 54 102 C62 110, 64 120, 62 130 Z" />
+        <path d="M92 98 C76 92, 74 76, 88 70 C95 78, 95 88, 92 98 Z" />
+      </svg>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <span style="font-weight: 600; color: var(--muted);">Welcome Back</span>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-outline">Home</a>
+          <a href="register.html" class="btn btn-primary">Register</a>
+        </div>
+      </header>
+
+      <main class="content" style="align-items: center; justify-content: center;">
+        <section class="card" style="max-width: 440px; width: 100%; padding: 1.75rem;">
+          <h1 class="card-title" style="font-size: 1.35rem; margin-bottom: 0.35rem;">Sign In</h1>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1.25rem;">
+            Access your volunteer registrations, certificates, or organizer tools.
+          </p>
+
+          <form id="js-login-form" action="../controllers/login.php" method="POST" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                class="form-control"
+                placeholder="name@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <div id="js-login-feedback" style="margin-bottom: 0.75rem; font-size: 0.85rem; color: var(--danger);"></div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+
+          <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--muted); text-align: center;">
+            Don't have an account? <a href="register.html">Create one</a>
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
