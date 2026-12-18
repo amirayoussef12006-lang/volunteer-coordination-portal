@@ -85,8 +85,13 @@ try {
     http_response_code(405);
     echo json_encode(['ok' => false, 'error' => 'Method not allowed']);
 } catch (RuntimeException $e) {
+    $code = http_response_code();
+    if ($code === 200 || $code === false) {
+        http_response_code(403);
+    }
     echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
-} catch (Throwable $e) {
+}
+ catch (Throwable $e) {
     error_log('API campaigns error: ' . $e->getMessage());
     http_response_code(500);
     echo json_encode(['ok' => false, 'error' => 'Server error']);
