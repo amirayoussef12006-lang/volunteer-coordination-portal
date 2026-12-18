@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../controllers/CampaignController.php';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -72,7 +73,10 @@ try {
         }
 
         if (!$res['ok']) {
-            http_response_code(422);
+            $errors = $res['errors'] ?? [];
+            $isNotFound = in_array('Campaign not found.', $errors, true)
+                || in_array('Role not found.', $errors, true);
+            http_response_code($isNotFound ? 404 : 422);
         }
         echo json_encode($res);
         exit;
