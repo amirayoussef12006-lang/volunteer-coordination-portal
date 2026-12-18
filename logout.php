@@ -3,7 +3,7 @@
  * controllers/logout.php  (العضو الثاني)
  * بيمسح الجلسة بالكامل ويرجّع لصفحة الدخول.
  */
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/auth.php';
 
 $_SESSION = [];   // مسح بيانات الجلسة
 

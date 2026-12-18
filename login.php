@@ -5,7 +5,7 @@
  * النجاح  -> لوحة التحكم حسب الدور (admin / organizer / volunteer)
  * الفشل   -> login.html?error=<code>
  */
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirect('login.html');

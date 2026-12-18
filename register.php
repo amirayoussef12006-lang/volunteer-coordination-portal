@@ -5,7 +5,7 @@
  * النجاح  -> login.html?registered=1
  * الفشل   -> register.html?error=<code>
  */
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirect('register.html');

@@ -328,7 +328,7 @@ a {
   display: flex;
   align-items: flex-end;
   background: linear-gradient(to top, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.25)),
-    url("../../pic2.jpeg") center / cover no-repeat;
+    url("pic2.jpeg") center / cover no-repeat;
   color: #ffffff;
   padding: 1.4rem;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -730,7 +730,7 @@ tbody tr:hover {
       rgba(255, 255, 255, 0.90),
       rgba(246, 247, 248, 0.94)
     ),
-    url("../../pic4.jpeg") center / cover no-repeat;
+    url("pic4.jpeg") center / cover no-repeat;
 }
 
 .schedule-card > * {

@@ -1,0 +1,11 @@
+[33m49c3fff[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge pull request #5 from amirayoussef12006-lang/campaigns-and-roles
+[33ma47368c[m[33m ([m[1;31morigin/campaigns-and-roles[m[33m, [m[1;32mcampaigns-and-roles[m[33m)[m Harden campaign ownership check and API error codes
+[33m514a331[m Merge pull request #4 from amirayoussef12006-lang/campaigns-and-roles
+[33maca328b[m Connect campaigns.html to campaigns API
+[33m57b11e6[m Add campaigns and roles CRUD controller and API
+[33m8dd0bd2[m[33m ([m[1;31morigin/member2-auth-dalia[m[33m)[m Add files via upload
+[33mde5c941[m Merge pull request #2 from amirayoussef12006-lang/janahossam616-pixel-patch-1
+[33m1581582[m[33m ([m[1;31morigin/janahossam616-pixel-patch-1[m[33m)[m Add files via upload
+[33mab86790[m Merge pull request #1 from amirayoussef12006-lang/Database_member1_amirayoussef
+[33m64f14b1[m[33m ([m[1;31morigin/Database_member1_amirayoussef[m[33m)[m Add files via upload
+[33mc54e297[m Initial commit

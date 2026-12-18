@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Create Account | Volunteer Hub</title>
-  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-layout">
@@ -48,7 +48,7 @@
             Register as a volunteer or request an organizer account for your organization.
           </p>
 
-          <form id="js-register-form" action="../controllers/register.php" method="POST" novalidate>
+          <form id="js-register-form" action="register.php" method="POST" novalidate>
             <div class="form-group">
               <label for="reg-name">Full Name</label>
               <input
@@ -116,5 +116,22 @@
       </main>
     </div>
   </div>
+  <script>
+  const params = new URLSearchParams(window.location.search);
+  const error = params.get('error');
+  const feedback = document.getElementById('js-register-feedback');
+  const messages = {
+    empty_fields: 'Please fill in all required fields.',
+    too_long: 'Name or email is too long.',
+    invalid_email: 'Please enter a valid email address.',
+    short_password: 'Password must be at least 8 characters.',
+    password_mismatch: 'Passwords do not match.',
+    email_taken: 'This email is already registered. Try signing in.',
+    server_error: 'Database error occurred. Check Apache/MySQL.'
+  };
+  if (error && feedback) {
+    feedback.textContent = messages[error] || ('Error: ' + error);
+  }
+</script>
 </body>
 </html>
