@@ -7,7 +7,7 @@
  *     require_once __DIR__ . '/includes/auth.php';
  *     requireRole('organizer', 'admin');
  */
-require_once __DIR__ . '/../config/db.php';   // بيجيب $pdo و BASE_URL
+require_once __DIR__ . '/db.php';   // بيجيب $pdo و BASE_URL
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([

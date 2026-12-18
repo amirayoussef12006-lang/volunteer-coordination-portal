@@ -6,7 +6,7 @@
  */
 
 // اسم فولدر المشروع داخل htdocs (يُستخدم في كل عمليات التحويل redirect)
-define('BASE_URL', '/volunteer_portal');
+define('BASE_URL', '/volunteer-coordination-portal');
 
 $DB_HOST = 'localhost';
 $DB_NAME = 'volunteer_portal';
