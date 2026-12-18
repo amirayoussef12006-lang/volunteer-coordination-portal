@@ -40,7 +40,7 @@ class CampaignController
 
         $params = [];
 
-                if (!empty($filters['q'])) {
+        if (!empty($filters['q'])) {
             $term = '%' . trim((string) $filters['q']) . '%';
             $sql .= " AND (c.title LIKE :q1 OR c.description LIKE :q2 OR c.location LIKE :q3 OR o.org_name LIKE :q4)";
             $params[':q1'] = $term;
@@ -191,6 +191,10 @@ class CampaignController
         $this->assertCampaignOwnershipOrAdmin($existing, $user);
 
         $orgId = (int) ($input['org_id'] ?? $existing['org_id']);
+        if ($orgId !== (int) $existing['org_id']) {
+            $this->assertOrgOwnershipOrAdmin($orgId, $user);
+        }
+
         $title = trim((string) ($input['title'] ?? $existing['title']));
         $description = trim((string) ($input['description'] ?? $existing['description']));
         $location = trim((string) ($input['location'] ?? $existing['location']));
@@ -205,7 +209,8 @@ class CampaignController
 
         $stmt = $this->pdo->prepare("
             UPDATE campaigns
-            SET title = :title,
+            SET org_id = :org_id,
+                title = :title,
                 description = :description,
                 location = :location,
                 start_date = :start_date,
@@ -214,6 +219,7 @@ class CampaignController
             WHERE campaign_id = :id
         ");
         $stmt->execute([
+            ':org_id'      => $orgId,
             ':title'       => $title,
             ':description' => $description,
             ':location'    => $location,
