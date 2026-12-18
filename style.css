@@ -745,3 +745,42 @@ tbody tr:hover {
   padding: 0.9rem;
   margin-bottom: 0.9rem;
 }
+/* ---------------- Notice popup & confirm dialog (registrations.js) ---------------- */
+.notice-backdrop,
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(34, 44, 52, 0.5);
+  backdrop-filter: blur(2px);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+  animation: fade-in 0.18s ease-out;
+}
+.notice-backdrop.hide { opacity: 0; transition: opacity 0.18s; }
+.notice-box,
+.modal-box {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  padding: 2rem 1.75rem 1.6rem;
+  width: 100%; max-width: 400px;
+  text-align: center;
+  animation: pop-in 0.22s ease-out;
+}
+.notice-icon {
+  width: 60px; height: 60px; border-radius: 50%;
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  background: #e6f0ef; color: var(--primary);
+}
+.notice-icon svg { width: 30px; height: 30px; }
+.notice-success .notice-icon { background: #dcfce7; color: var(--success); }
+.notice-warning .notice-icon { background: #fef3c7; color: var(--warning); }
+.notice-error   .notice-icon { background: #fee2e2; color: var(--danger); }
+.notice-info    .notice-icon { background: #dbeafe; color: var(--info); }
+.notice-box h3,
+.modal-box h3 { font-size: 1.2rem; color: var(--text); margin-bottom: 0.4rem; }
+.notice-box p,
+.modal-box p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.4rem; line-height: 1.55; }
+.notice-ok { min-width: 120px; }
+.modal-actions { display: flex; justify-content: center; gap: 0.6rem; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.94) translateY(8px); } to { opacity: 1; transform: none; } }

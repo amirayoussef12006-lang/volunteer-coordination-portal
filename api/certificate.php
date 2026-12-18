@@ -21,14 +21,14 @@ function certJson(int $statusCode, array $payload): void
 }
 
 if (!isset($_SESSION['user_id'])) {
-    certJson(401, ['ok' => false, 'error' => 'يجب تسجيل الدخول أولاً.']);
+    certJson(401, ['ok' => false, 'error' => 'Please sign in first.']);
 }
 
 $code = trim((string)($_GET['code'] ?? ''));
 $regId = isset($_GET['registration_id']) ? (int)$_GET['registration_id'] : 0;
 
 if ($code === '' && $regId <= 0) {
-    certJson(422, ['ok' => false, 'error' => 'يلزم تمرير code أو registration_id.']);
+    certJson(422, ['ok' => false, 'error' => 'A code or registration_id is required.']);
 }
 
 $sql = 'SELECT r.registration_id, r.user_id, r.status, r.attended, r.earned_hours,
@@ -50,17 +50,17 @@ $stmt->execute(['val' => $code !== '' ? $code : $regId]);
 $cert = $stmt->fetch();
 
 if (!$cert) {
-    certJson(404, ['ok' => false, 'error' => 'الشهادة غير موجودة.']);
+    certJson(404, ['ok' => false, 'error' => 'Certificate not found.']);
 }
 
 $isOwner = ((int)$cert['user_id'] === (int)$_SESSION['user_id']);
 $isStaff = in_array($_SESSION['role'] ?? '', ['organizer', 'admin'], true);
 if (!$isOwner && !$isStaff) {
-    certJson(403, ['ok' => false, 'error' => 'غير مصرح لك بعرض هذه الشهادة.']);
+    certJson(403, ['ok' => false, 'error' => 'You are not allowed to view this certificate.']);
 }
 
 if ((int)$cert['attended'] !== 1 || empty($cert['certificate_code'])) {
-    certJson(409, ['ok' => false, 'error' => 'لم يتم اعتماد الحضور وإصدار الشهادة بعد.']);
+    certJson(409, ['ok' => false, 'error' => 'Attendance has not been approved yet, so no certificate is issued.']);
 }
 
 certJson(200, ['ok' => true, 'certificate' => $cert]);

@@ -98,7 +98,7 @@
     } else {
       const btnLabel = isFull ? 'Join Waitlist' : 'Register';
       actionHtml = `
-        <form action="../controllers/registration_create.php" method="POST">
+        <form action="/volunteer-coordination-portal/api/registrations.php" method="POST">
           <input type="hidden" name="role_id" value="${roleId}" />
           <button type="submit" class="btn btn-primary">${btnLabel}</button>
         </form>
@@ -207,3 +207,4 @@
 
   loadCampaigns();
 })();
+
