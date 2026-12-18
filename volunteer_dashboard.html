@@ -6,7 +6,7 @@
   <title>My Registrations | Volunteer Hub</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-require-role="volunteer,admin">
   <div class="app-layout">
     <aside class="sidebar">
       <a href="index.html" class="sidebar-brand">
@@ -116,7 +116,7 @@
             </div>
             <div>
               <span class="stat-label">Confirmed Hours</span>
-              <div class="stat-value" id="js-vol-hours">4.00h</div>
+              <div class="stat-value" id="js-vol-hours">-</div>
             </div>
           </div>
 
@@ -129,7 +129,7 @@
             </div>
             <div>
               <span class="stat-label">Active Registrations</span>
-              <div class="stat-value" id="js-vol-registrations">2</div>
+              <div class="stat-value" id="js-vol-registrations">-</div>
             </div>
           </div>
 
@@ -142,7 +142,7 @@
             </div>
             <div>
               <span class="stat-label">Issued Certificates</span>
-              <div class="stat-value" id="js-vol-certificates">1</div>
+              <div class="stat-value" id="js-vol-certificates">-</div>
             </div>
           </div>
         </section>
@@ -162,30 +162,7 @@
                 </tr>
               </thead>
               <tbody id="js-my-registrations-body" style="font-size: 0.9rem;">
-                <tr style="border-bottom: 1px solid var(--border);" data-registration-id="1">
-                  <td style="padding: 0.8rem 0.75rem;">Campus Tree Planting Drive</td>
-                  <td style="padding: 0.8rem 0.75rem;">Registration &amp; Welcome Coordinator</td>
-                  <td style="padding: 0.8rem 0.75rem;">4.00 hrs</td>
-                  <td style="padding: 0.8rem 0.75rem;"><span class="badge status-confirmed">confirmed</span></td>
-                  <td style="padding: 0.8rem 0.75rem;">Pending</td>
-                  <td style="padding: 0.8rem 0.75rem;">
-                    <form action="../controllers/registration_cancel.php" method="POST" style="display: inline;">
-                      <input type="hidden" name="registration_id" value="1" />
-                      <button type="submit" class="btn btn-outline">Cancel</button>
-                    </form>
-                  </td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid var(--border);" data-registration-id="4">
-                  <td style="padding: 0.8rem 0.75rem;">Food Box Distribution Convoy</td>
-                  <td style="padding: 0.8rem 0.75rem;">Packing &amp; Distribution Volunteer</td>
-                  <td style="padding: 0.8rem 0.75rem;">4.00 hrs</td>
-                  <td style="padding: 0.8rem 0.75rem;"><span class="badge status-confirmed">confirmed</span></td>
-                  <td style="padding: 0.8rem 0.75rem;">Attended</td>
-                  <td style="padding: 0.8rem 0.75rem;">
-                    <a href="certificate.html?code=CERT-2026-0001" class="btn btn-primary">View Certificate</a>
-                  </td>
-                </tr>
+                <tr><td colspan="6" style="padding:1rem;color:var(--muted)">Loading...</td></tr>
               </tbody>
             </table>
           </div>
@@ -193,5 +170,7 @@
       </main>
     </div>
   </div>
+  <script src="registrations.js?v=3"></script>
+  <script src="user_ui.js?v=3"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   <title>Organizer Panel | Volunteer Hub</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-require-role="organizer,admin">
   <div class="app-layout">
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -179,7 +179,7 @@
           <!-- Create Campaign Form -->
           <div class="card">
             <h2 class="card-title">Create New Campaign</h2>
-            <form id="js-create-campaign-form" action="../controllers/campaign_create.php" method="POST" novalidate>
+            <form id="js-create-campaign-form" novalidate>
               <input type="hidden" name="org_id" value="1" />
 
               <div class="form-group">
@@ -226,7 +226,7 @@
           <div style="display: flex; flex-direction: column; gap: 1rem;">
             <div class="card">
               <h2 class="card-title">Add Campaign Role</h2>
-              <form id="js-create-role-form" action="../controllers/role_create.php" method="POST" novalidate>
+              <form id="js-create-role-form" novalidate>
                 <div class="form-group">
                   <label for="role-campaign-id">Campaign</label>
                   <select id="role-campaign-id" name="campaign_id" class="form-control" required>
@@ -257,7 +257,7 @@
 
             <div class="card">
               <h2 class="card-title">Managed Campaigns</h2>
-              <div class="opportunity-list">
+              <div class="opportunity-list" id="js-managed-campaigns">
                 <div class="opportunity-item">
                   <div class="opportunity-left">
                     <img src="pic2.jpeg" alt="Campus Tree Planting Drive" class="opportunity-thumb" />
@@ -342,5 +342,8 @@
       </main>
     </div>
   </div>
+  <script src="registrations.js?v=3"></script>
+  <script src="user_ui.js?v=3"></script>
+  <script src="organizer.js?v=3"></script>
 </body>
 </html>

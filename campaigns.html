@@ -173,7 +173,7 @@
                   <h3>Registration &amp; Welcome Coordinator</h3>
                   <span>Capacity: 2 &middot; 4.00 hrs</span>
                 </div>
-                <form action="../controllers/registration_create.php" method="POST">
+                <form action="/volunteer-coordination-portal/api/registrations.php" method="POST">
                   <input type="hidden" name="role_id" value="1" />
                   <button type="submit" class="btn btn-primary">Join Waitlist</button>
                 </form>
@@ -184,7 +184,7 @@
                   <h3>Media &amp; Documentation Photographer</h3>
                   <span>Capacity: 1 &middot; 3.00 hrs</span>
                 </div>
-                <form action="../controllers/registration_create.php" method="POST">
+                <form action="/volunteer-coordination-portal/api/registrations.php" method="POST">
                   <input type="hidden" name="role_id" value="2" />
                   <button type="submit" class="btn btn-primary">Register</button>
                 </form>
@@ -221,5 +221,7 @@
     </div>
   </div>
     <script src="campaigns.js"></script>
+  <script src="registrations.js?v=3"></script>
+  <script src="user_ui.js?v=3"></script>
 </body>
 </html>

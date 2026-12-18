@@ -6,7 +6,7 @@
   <title>Admin Panel | Volunteer Hub</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-require-role="admin">
   <div class="app-layout">
     <!-- Sidebar -->
     <aside class="sidebar">
@@ -106,7 +106,7 @@
       <header class="topbar">
         <span style="font-weight: 600; color: var(--muted);">System Administration</span>
         <div class="topbar-actions">
-          <span style="font-size: 0.9rem; font-weight: 600;">System Admin</span>
+          <span class="js-user-name" style="font-size: 0.9rem; font-weight: 600;">System Admin</span>
           <div class="avatar" title="System Admin">SA</div>
         </div>
       </header>
@@ -176,6 +176,7 @@
         <!-- Organizations Approval Table -->
         <section class="card">
           <h2 class="card-title">Organizations Approval</h2>
+          <div id="js-org-feedback"></div>
           <div style="overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; min-width: 720px; text-align: left;">
               <thead>
@@ -188,44 +189,6 @@
                 </tr>
               </thead>
               <tbody id="js-adm-orgs-body" style="font-size: 0.9rem;">
-                <tr style="border-bottom: 1px solid var(--border);" data-org-id="1">
-                  <td style="padding: 0.8rem 0.75rem;">
-                    <div class="opportunity-left">
-                      <img src="pic1.jpeg" alt="Helping Hands Foundation" class="opportunity-thumb" />
-                      <span>Helping Hands Foundation</span>
-                    </div>
-                  </td>
-                  <td style="padding: 0.8rem 0.75rem;">Mansoura</td>
-                  <td style="padding: 0.8rem 0.75rem;">contact@helpinghands.org</td>
-                  <td style="padding: 0.8rem 0.75rem;"><span class="badge status-approved">approved</span></td>
-                  <td style="padding: 0.8rem 0.75rem;">
-                    <span style="color: var(--muted); font-size: 0.82rem;">Active</span>
-                  </td>
-                </tr>
-
-                <tr style="border-bottom: 1px solid var(--border);" data-org-id="2">
-                  <td style="padding: 0.8rem 0.75rem;">
-                    <div class="opportunity-left">
-                      <img src="pic4.jpeg" alt="Youth Pulse Student Club" class="opportunity-thumb" />
-                      <span>Youth Pulse Student Club</span>
-                    </div>
-                  </td>
-                  <td style="padding: 0.8rem 0.75rem;">Mansoura</td>
-                  <td style="padding: 0.8rem 0.75rem;">pulse@nmu.edu.eg</td>
-                  <td style="padding: 0.8rem 0.75rem;"><span class="badge status-pending">pending</span></td>
-                  <td style="padding: 0.8rem 0.75rem; display: flex; gap: 0.5rem;">
-                    <form action="../controllers/org_status_update.php" method="POST">
-                      <input type="hidden" name="org_id" value="2" />
-                      <input type="hidden" name="status" value="approved" />
-                      <button type="submit" class="btn btn-primary">Approve</button>
-                    </form>
-                    <form action="../controllers/org_status_update.php" method="POST">
-                      <input type="hidden" name="org_id" value="2" />
-                      <input type="hidden" name="status" value="rejected" />
-                      <button type="submit" class="btn btn-outline">Reject</button>
-                    </form>
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -268,12 +231,14 @@
               ></textarea>
             </div>
 
-            <div id="js-announcement-feedback" style="margin-bottom: 0.75rem; font-size: 0.85rem; color: var(--danger);"></div>
+            <div id="js-admin-feedback" style="margin-bottom: 0.75rem; font-size: 0.85rem; color: var(--danger);"></div>
             <button type="submit" class="btn btn-primary">Publish Announcement</button>
           </form>
         </section>
       </main>
     </div>
   </div>
+  <script src="user_ui.js?v=3"></script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>
